@@ -5,6 +5,16 @@
       "domain_regex": 1,
       "domain_suffix": 694
     },
+    "ads_plus": {
+      "domain": 170,
+      "domain_regex": 1,
+      "domain_suffix": 792
+    },
+    "adult": {
+      "domain": 3,
+      "domain_regex": 140,
+      "domain_suffix": 6515
+    },
     "github": {
       "domain": 9,
       "domain_regex": 1,
@@ -51,6 +61,6 @@
     }
   },
   "schema": 1,
-  "sha256": "1c8d361bd326c441de01c5df9067f2b72bfd465e556f01a12d531b9903ccd154",
+  "sha256": "d77b5cca3540622d58f6e7b1dbbd94f936a07669788d15ab5c79b774b94764af",
   "v2fly": "4cd51a28285acfbbc095d6e1d92dd625b9e365f0"
 }
