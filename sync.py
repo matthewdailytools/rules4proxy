@@ -125,25 +125,36 @@ def build(src):
     data["optional"] = group(({"DOMAIN":"domain","DOMAIN-SUFFIX":"domain_suffix"}[k],v)
         for k,v in re.findall(r"'([^,]+),([^']+)'",(ROOT/"inputs/optional.yaml").read_text()))
     data["ads"] = group(domains(src/"data","category-ads"))
+    data["ads_plus"] = group(row for name in ("category-ads-all", "category-ads-and-telemetry")
+                             for row in domains(src/"data", name))
+    adult = []
+    for kind, value in domains(src/"data", "category-porn"):
+        # Normalize the start-or-label-boundary prefix for anchored RE2 consumers.
+        if kind == "domain_regex" and value.startswith(r"(^|\.)"):
+            value = r"^(.*\.)?" + value[6:]
+        adult.append((kind, value))
+    data["adult"] = group(adult)
     lines = (src/"security.txt").read_text().splitlines()
     check(any("urlhaus.abuse.ch" in line for line in lines[:10]), "unexpected security feed")
     data["security"] = group(("domain",x.strip()) for x in lines if x.strip() and not x.startswith("#"))
     return data
 
 
-def validate(data, old=None):
-    check(set(data)==set(SITES+["ads","security","optional"]), "wrong groups")
+def validate(data, old=None, historic=False):
+    required = set(SITES+["ads","security","optional"])
+    check(set(data)==required|{"ads_plus","adult"} or (historic and set(data)==required), "wrong groups")
     ends = {}
     for k,v in REQUIRED.items():
         check(v in data[k]["domain_suffix"], "missing "+k)
     for k,minimum in {"openai":100,"google":6,"github":10,"telegram":10}.items():
         check(len(data[k]["ip_cidr"])>=minimum,"missing IPs "+k)
-    for k in ("ads","security"):
+    for k in {"ads","security","ads_plus","adult"} & data.keys():
+        check(set(data[k]) <= TYPES.keys(), "domain-only filters")
         hosts = set(data[k].get("domain",[])+data[k].get("domain_suffix",[]))
         check(len(hosts)>=100 and not hosts.intersection(REQUIRED.values()), "bad blocklist "+k)
-        check(all("." in x for x in hosts), "broad blocklist")
+        check(all("." in x or (k=="adult" and x in ("adult","porn")) for x in hosts), "broad blocklist")
     for code,fields in data.items():
-        if old:
+        if old and code in old:
             for field,items in old[code].items():
                 n = len(fields.get(field,[]))
                 check(len(items)*0.6 <= n <= max(20, len(items)*2), "unusual change "+code+" "+field)

@@ -18,3 +18,11 @@
 - [V2Fly](https://github.com/v2fly/domain-list-community) 网站和 category-ads，保留[许可](LICENSE.v2fly)。Google 与 YouTube 分组拆分，补充公开访问时观测的字体、登录、图片和 API 域名。可选第三方依赖单独维护在 inputs。
 - [URLhaus Filter](https://gitlab.com/malware-filter/urlhaus-filter) 的 [恶意域名清单](https://malware-filter.gitlab.io/malware-filter/urlhaus-filter-domains.txt)，按完整域名匹配。来源 [abuse.ch URLhaus](https://urlhaus.abuse.ch/)，参见[许可](LICENSE.urlhaus-filter)。不要访问列表中的恶意站点。
 - [Telegram](https://core.telegram.org/resources/cidr.txt)、[Google Meet 媒体](https://knowledge.workspace.google.com/admin/meet/prepare-your-network-for-meet-meetings-and-live-streams)、[OpenAI Voice](https://openai.com/chatgpt-voice.json)、[GitHub Meta](https://api.github.com/meta) 的 git、web、api。排除共享 Actions 运行器。IP 规则不识别进程和端口，可能匹配复用地址。
+
+## 可选域名过滤
+
+- [基础广告](data/ads.yaml) 使用 V2Fly category-ads。
+- [增强广告与跟踪](data/ads_plus.yaml) 合并 category-ads-all 和 category-ads-and-telemetry，包含更多跟踪与统计服务，可能影响登录、诊断和页面功能。
+- [18+ 成人内容](data/adult.yaml) 使用 V2Fly category-porn，覆盖完整域名、后缀和域名正则。按域名过滤不能判断用户年龄，也无法区分同一域名里的不同页面。
+
+上述清单与恶意域名组只接收域名匹配规则，没有 IP 段，均独立于普通网站合并版。需要过滤时建立单独的拒绝规则，放在普通分流之前。
