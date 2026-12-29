@@ -1,7 +1,7 @@
 {
   "counts": {
     "ads": {
-      "domain": 162,
+      "domain": 163,
       "domain_regex": 1,
       "domain_suffix": 694
     },
@@ -51,6 +51,6 @@
     }
   },
   "schema": 1,
-  "sha256": "b5c981f42a64251ed0f63e5133a858211a149a7f910aba6c02db51d6ece3a45e",
-  "v2fly": "37a5d6a1fe1febf4ca253f976683826b96756f0a"
+  "sha256": "1c8d361bd326c441de01c5df9067f2b72bfd465e556f01a12d531b9903ccd154",
+  "v2fly": "4cd51a28285acfbbc095d6e1d92dd625b9e365f0"
 }
