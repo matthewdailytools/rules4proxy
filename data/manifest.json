@@ -1,0 +1,56 @@
+{
+  "counts": {
+    "ads": {
+      "domain": 162,
+      "domain_regex": 1,
+      "domain_suffix": 694
+    },
+    "github": {
+      "domain": 9,
+      "domain_regex": 1,
+      "domain_suffix": 31,
+      "ip_cidr": 157
+    },
+    "google": {
+      "domain": 21,
+      "domain_regex": 2,
+      "domain_suffix": 662,
+      "ip_cidr": 6
+    },
+    "meta": {
+      "domain": 1,
+      "domain_suffix": 551
+    },
+    "openai": {
+      "domain": 12,
+      "domain_regex": 1,
+      "domain_suffix": 17,
+      "ip_cidr": 859
+    },
+    "optional": {
+      "domain": 12,
+      "domain_suffix": 3
+    },
+    "security": {
+      "domain": 22069
+    },
+    "telegram": {
+      "domain_suffix": 22,
+      "ip_cidr": 14
+    },
+    "tiktok": {
+      "domain": 6,
+      "domain_suffix": 33
+    },
+    "wikipedia": {
+      "domain_suffix": 18
+    },
+    "youtube": {
+      "domain": 12,
+      "domain_suffix": 186
+    }
+  },
+  "schema": 1,
+  "sha256": "b5c981f42a64251ed0f63e5133a858211a149a7f910aba6c02db51d6ece3a45e",
+  "v2fly": "37a5d6a1fe1febf4ca253f976683826b96756f0a"
+}

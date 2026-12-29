@@ -1,0 +1,63 @@
+name: Update proxy rules
+on:
+  schedule:
+    - cron: '23 2,14 * * *'
+  workflow_dispatch:
+    inputs:
+      mode:
+        type: choice
+        description: Update now and resume, or restore the previous data commit and pause
+        required: true
+        default: update
+        options: [update, rollback]
+  push:
+    branches: [main]
+    paths: [sync.py, inputs/**, .github/workflows/update.yml]
+permissions:
+  contents: write
+concurrency:
+  group: rules-main
+  cancel-in-progress: false
+jobs:
+  update:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Prepare complete snapshot
+        env:
+          MODE: ${{ inputs.mode || 'scheduled' }}
+        run: |
+          set -euo pipefail
+          if [[ "$MODE" == rollback ]]; then
+            prior=$(git log --format=%H -n 2 -- data/websites.json | sed -n 2p)
+            test -n "$prior" || { echo 'No earlier snapshot'; exit 1; }
+            git restore --source="$prior" --worktree -- data
+            echo "$prior" > PAUSED
+          elif [[ "$MODE" == scheduled && -f PAUSED ]]; then
+            echo 'Automatic updates paused after rollback'
+            exit 0
+          else
+            python3 -B sync.py
+            rm -f PAUSED
+          fi
+          python3 -B -m unittest -v
+      - name: Publish data only
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MODE: ${{ inputs.mode || 'scheduled' }}
+        run: |
+          set -euo pipefail
+          git add -A -- data
+          if [[ -f PAUSED ]] || git ls-files --error-unmatch PAUSED >/dev/null 2>&1; then git add -A -- PAUSED; fi
+          git diff --cached --quiet && exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Rules snapshot ($MODE)"
+          gh auth setup-git
+          git push origin HEAD:main
