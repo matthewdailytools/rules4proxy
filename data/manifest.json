@@ -3,17 +3,17 @@
     "ads": {
       "domain": 163,
       "domain_regex": 1,
-      "domain_suffix": 694
+      "domain_suffix": 695
     },
     "ads_plus": {
       "domain": 170,
       "domain_regex": 1,
-      "domain_suffix": 792
+      "domain_suffix": 793
     },
     "adult": {
       "domain": 3,
       "domain_regex": 140,
-      "domain_suffix": 6515
+      "domain_suffix": 6516
     },
     "github": {
       "domain": 9,
@@ -24,7 +24,7 @@
     "google": {
       "domain": 21,
       "domain_regex": 2,
-      "domain_suffix": 662,
+      "domain_suffix": 664,
       "ip_cidr": 6
     },
     "meta": {
@@ -42,7 +42,7 @@
       "domain_suffix": 3
     },
     "security": {
-      "domain": 22178
+      "domain": 22206
     },
     "telegram": {
       "domain_suffix": 22,
@@ -61,6 +61,6 @@
     }
   },
   "schema": 1,
-  "sha256": "a2d219134bcd73aed362bf6f62e101af4dfe461c38456a2a7e107d1b49ad5af6",
-  "v2fly": "365e53a8a2b1785bcd0f283f313d48f47a323276"
+  "sha256": "baed6521645ae239ea300b78b8bee769c699622f80f4b38d7bc2bd4a3b76c9fa",
+  "v2fly": "eb1a975c2602c0a031879c6754dd9b9fcaf99106"
 }
