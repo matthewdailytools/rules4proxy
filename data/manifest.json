@@ -42,7 +42,7 @@
       "domain_suffix": 3
     },
     "security": {
-      "domain": 22206
+      "domain": 22182
     },
     "telegram": {
       "domain_suffix": 22,
@@ -61,6 +61,6 @@
     }
   },
   "schema": 1,
-  "sha256": "baed6521645ae239ea300b78b8bee769c699622f80f4b38d7bc2bd4a3b76c9fa",
-  "v2fly": "eb1a975c2602c0a031879c6754dd9b9fcaf99106"
+  "sha256": "37b730e4623658af49fa78d5d00a89626160b8edb093db928d71a4a7f7f496ae",
+  "v2fly": "a54b319844636541ebe75d7b0d35cf390cd631a6"
 }
